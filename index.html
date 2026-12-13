@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#203b2c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CAST & CATCH">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>CAST & CATCH</title>
+</head>
+<body>
+  <header class="topbar">
+    <img class="brand-mark" src="icon-192.png" alt="CAST & CATCH Logo">
+    <div><div class="eyebrow">DEIN ANGEL-LOGBUCH</div><h1>CAST <span>&</span> CATCH</h1></div>
+    <span id="connection" class="connection">● Offline bereit</span>
+  </header>
+
+  <main>
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <p class="eyebrow light">FANGEN. ERLEBEN. ERINNERN.</p>
+        <h2>Dein Revier.<br>Deine Stories.</h2>
+        <p>Halte jeden Fang und jeden besonderen Moment fest.</p>
+        <button class="primary-btn" data-go="add">＋ Fang eintragen</button>
+      </div>
+      <div class="metric-grid">
+        <article class="metric"><span>FÄNGE GESAMT</span><strong id="total-count">0</strong><small>gespeicherte Fische</small></article>
+        <article class="metric"><span>FISCHARTEN</span><strong id="species-count">0</strong><small>verschiedene Arten</small></article>
+      </div>
+      <div class="section-head"><div><p class="eyebrow">DEIN TAGEBUCH</p><h3>Letzte Fänge</h3></div><button class="text-btn" data-go="catches">Alle ansehen</button></div>
+      <div id="recent-catches" class="catch-list empty">Noch keine Fänge gespeichert. Dein erstes Erlebnis wartet schon.</div>
+      <div class="tip"><span>🌲</span><p><b>Dein Fang. Dein Moment.</b><br>Einträge werden direkt auf diesem iPhone gespeichert – auch ohne Netz.</p></div>
+    </section>
+
+    <section id="page-add" class="page">
+      <div class="page-heading"><p class="eyebrow">NEUER EINTRAG</p><h2>Fang erfassen</h2><p>Die Pflichtangaben bewusst kurz gehalten.</p></div>
+      <form id="catch-form">
+        <label>Fischart <select id="species" required>
+          <option>Hecht</option><option>Zander</option><option>Barsch</option><option>Forelle</option><option>Karpfen</option><option>Schleie</option><option>Wels</option><option>Andere</option>
+        </select></label>
+        <div class="form-grid">
+          <label>Länge (cm) *<input id="length" inputmode="decimal" type="number" min="1" step="0.5" placeholder="z. B. 82" required></label>
+          <label>Gewicht (kg)<input id="weight" inputmode="decimal" type="number" min="0" step="0.01" placeholder="optional"></label>
+        </div>
+        <label>Köder / Modell<input id="lure" type="text" placeholder="z. B. Gummifisch 18 cm"></label>
+        <label>Foto<input id="photo" type="file" accept="image/*" capture="environment"></label>
+        <img id="photo-preview" class="photo-preview hidden" alt="Foto-Vorschau">
+        <label>Datum & Uhrzeit<input id="caught-at" type="datetime-local" required></label>
+        <div class="location-box">
+          <div><b>📍 Fangposition</b><small id="gps-status">Noch nicht erfasst · optional</small></div>
+          <button type="button" class="secondary-btn" id="gps-button">Standort holen</button>
+        </div>
+        <label>Notizen<textarea id="notes" rows="3" placeholder="Technik, Wetter, Besonderheiten …"></textarea></label>
+        <button class="primary-btn full" type="submit">Fang speichern</button>
+      </form>
+    </section>
+
+    <section id="page-catches" class="page">
+      <div class="page-heading"><p class="eyebrow">ALLE ERLEBNISSE</p><h2>Deine Fänge</h2></div>
+      <div id="all-catches" class="catch-list empty">Noch keine Einträge.</div>
+    </section>
+
+    <section id="page-map" class="page">
+      <div class="page-heading"><p class="eyebrow">DEINE SPOTS</p><h2>Fangkarte</h2><p>Jeder Fang wird als eigener Spot gespeichert.</p></div>
+      <div class="map-note">Die Fangdaten sind offline verfügbar. Die Online-Karte wird nur mit Internet geladen.</div>
+      <div id="map-panel" class="map-panel">
+        <div class="map-placeholder"><span>🗺️</span><b>Deine Fangstellen</b><p>Für die interaktive OpenStreetMap-Karte wird eine Internetverbindung benötigt.</p></div>
+      </div>
+      <div id="map-catch-list" class="catch-list"></div>
+    </section>
+
+    <section id="page-stats" class="page">
+      <div class="page-heading"><p class="eyebrow">ZAHLEN & REKORDE</p><h2>Statistik</h2></div>
+      <div class="metric-grid">
+        <article class="metric"><span>FÄNGE</span><strong id="stats-total">0</strong></article>
+        <article class="metric"><span>ARTEN</span><strong id="stats-species">0</strong></article>
+      </div>
+      <div class="panel"><h3>Fänge je Fischart</h3><div id="species-stats" class="stats-list">Noch keine Daten.</div></div>
+      <div class="panel"><h3>Persönliche Rekorde</h3><div id="records" class="stats-list">Noch keine Daten.</div></div>
+      <div class="panel"><h3>Top-Köder nach Fangzahl</h3><p class="muted small">Reine Fanganzahl – ohne Berücksichtigung der Angelzeit oder Köder-Einsatzhäufigkeit.</p><div id="lure-stats" class="stats-list">Noch keine Daten.</div></div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <div class="page-heading"><p class="eyebrow">APP & DATEN</p><h2>Einstellungen</h2></div>
+      <div class="panel">
+        <h3>Speicherung</h3><p>Deine Fänge und Fotos bleiben lokal in diesem Browser auf diesem iPhone. Es gibt keine automatische Cloud-Synchronisierung.</p>
+        <p id="storage-status" class="muted small">Lokale Speicherung aktiv.</p>
+      </div>
+      <div class="panel">
+        <h3>Datensicherung</h3><p>Exportiere deine Fangdaten als JSON-Datei. Bewahre die Datei zusätzlich an einem sicheren Ort auf.</p>
+        <button class="secondary-btn full" id="export-button">Fangbuch exportieren</button>
+        <label class="import-label">Sicherung wiederherstellen<input type="file" id="import-file" accept="application/json"></label>
+      </div>
+      <div class="panel">
+        <h3>Darstellung</h3><p>CAST & CATCH nutzt ein dunkles Outdoor-Design in Waldgrün und Anthrazit.</p>
+      </div>
+      <div class="panel">
+        <h3>Über CAST & CATCH</h3><p>Outdoor-Prototyp 0.3 · Offline-first · keine kostenpflichtigen Dienste.</p></div>
+      <button class="danger-btn full" id="delete-all">Alle lokalen Fänge löschen</button>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-tab="home"><span>⌂</span>Übersicht</button>
+    <button class="tab" data-tab="map"><span>⌖</span>Karte</button>
+    <button class="tab add-tab" data-tab="add"><span>＋</span>Eintragen</button>
+    <button class="tab" data-tab="stats"><span>▥</span>Statistik</button>
+    <button class="tab" data-tab="settings"><span>☰</span>Mehr</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
